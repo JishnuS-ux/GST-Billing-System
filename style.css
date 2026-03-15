@@ -1,0 +1,60 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+th,
+td {
+    border: 1px solid black;
+    padding: 5px;
+    text-align: left;
+}
+
+input {
+    width: 100%;
+    border: none;
+    outline: none;
+}
+
+button {
+    padding: 8px 15px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+/* TOTAL BOX */
+.totalBox {
+    width: 300px;
+    margin-left: auto;
+}
+
+/* PRINT SETTINGS */
+
+@media print {
+
+    button {
+        display: none;
+    }
+
+    body {
+        margin: 5px;
+    }
+
+    table {
+        page-break-inside: avoid;
+    }
+
+}
+
+/* FORCE ONE PAGE */
+
+@page {
+    size: A4;
+    margin: 5mm;
+}

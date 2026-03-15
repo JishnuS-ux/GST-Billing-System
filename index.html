@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>GST Billing System</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+    <h2 style="text-align:center;">TAX INVOICE</h2>
+
+    <!-- COMPANY + INVOICE DETAILS -->
+
+    <table>
+
+        <tr>
+            <th colspan="2">Company Details</th>
+            <th colspan="4">Invoice Details</th>
+        </tr>
+
+        <tr>
+            <td>Company Name</td>
+            <td><input type="text"></td>
+
+            <td>Invoice No</td>
+            <td><input type="text" id="billNo" readonly></td>
+
+            <td>Date</td>
+            <td><input type="date" id="date"></td>
+        </tr>
+
+        <tr>
+            <td>Address</td>
+            <td><input type="text"></td>
+
+            <td>DC No</td>
+            <td><input type="text"></td>
+
+            <td>PO Details</td>
+            <td><input type="text"></td>
+        </tr>
+
+        <tr>
+            <td>GSTIN</td>
+            <td><input type="text"></td>
+
+            <td>Mobile Order</td>
+            <td><input type="text"></td>
+
+            <td>Place of Supply</td>
+            <td><input type="text"></td>
+        </tr>
+
+        <tr>
+            <td>State</td>
+            <td><input type="text"></td>
+
+            <td>Delivery Location</td>
+            <td><input type="text"></td>
+
+            <td>Dispatch Doc No</td>
+            <td><input type="text"></td>
+        </tr>
+
+        <tr>
+            <td>Email</td>
+            <td><input type="text"></td>
+
+            <td>Delivery Date</td>
+            <td><input type="date"></td>
+
+            <td>Dispatch Through</td>
+            <td><input type="text"></td>
+        </tr>
+
+
+    </table>
+
+
+    <!-- BUYER DETAILS -->
+
+    <table>
+
+        <tr>
+            <th colspan="2">Buyer Details</th>
+        </tr>
+
+        <tr>
+            <td>Buyer Name</td>
+            <td><input type="text"></td>
+        </tr>
+
+        <tr>
+            <td>Address</td>
+            <td><input type="text"></td>
+        </tr>
+
+        <tr>
+            <td>GSTIN</td>
+            <td><input type="text"></td>
+        </tr>
+
+        <tr>
+            <td>Phone</td>
+            <td><input type="text"></td>
+        </tr>
+
+    </table>
+
+    <br>
+
+    <!-- PRODUCT TABLE -->
+
+    <!-- PRODUCT TABLE -->
+
+    <table id="productTable">
+
+        <tr>
+            <th>Sl No</th>
+            <th>Description</th>
+            <th>Size</th>
+            <th>HSN Code</th>
+            <th>Qty</th>
+            <th>Unit</th>
+            <th>Rate</th>
+            <th>Amount</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="number" class="qty" oninput="calculate()"></td>
+            <td><input type="text"></td>
+            <td><input type="number" class="rate" oninput="calculate()"></td>
+            <td class="amount">0</td>
+        </tr>
+
+    </table>
+
+
+
+    <button onclick="addRow()">Add Product</button>
+
+
+
+    <!-- TOTAL SECTION -->
+
+    <div style="display:flex; justify-content:flex-end;">
+
+        <table style="width:300px;">
+
+            <tr>
+                <td>Subtotal</td>
+                <td id="subtotal">0</td>
+            </tr>
+
+            <tr>
+                <td>IGST</td>
+                <td>
+                    <input type="number" id="igstInput" value="0" oninput="calculate()">
+                </td>
+            </tr>
+
+            <tr>
+                <td>CGST 9%</td>
+                <td id="cgst">0</td>
+            </tr>
+
+            <tr>
+                <td>SGST 9%</td>
+                <td id="sgst">0</td>
+            </tr>
+
+            <tr>
+                <td><b>Grand Total</b></td>
+                <td id="grandTotal"><b>0</b></td>
+            </tr>
+
+        </table>
+
+    </div>
+
+
+    <!-- AMOUNT WORDS -->
+
+    <b>Amount in Words:</b>
+
+    <div id="amountWords">Zero Only</div>
+
+    <br>
+
+    <!-- BANK DETAILS -->
+
+    <table>
+
+        <tr>
+
+            <td>
+
+                Company Bank Details<br><br>
+
+                Bank Name : <input type="text"><br>
+
+                A/c No : <input type="text"><br>
+
+                Branch & IFSC : <input type="text">
+
+            </td>
+
+            <td style="text-align:right">
+
+                for <input type="text" placeholder="Company Name"><br><br><br>
+
+                Authorised Signatory
+
+            </td>
+
+        </tr>
+
+    </table>
+
+    <br>
+
+    <div style="text-align:center;">
+        This is a Computer Generated Invoice
+    </div>
+
+    <br>
+
+    <button onclick="newBill()">New Bill</button>
+
+    <button onclick="saveInvoice(); window.print();">
+        Print Invoice
+    </button>
+
+    <button onclick="window.location.href='history.html'">
+        Invoice History
+    </button>
+
+</body>
+
+</html>
